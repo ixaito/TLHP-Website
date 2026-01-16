@@ -1,0 +1,1046 @@
+body {
+    margin: 0;
+    background: #444;
+    min-height: 100svh; /* better on mobile than 100vh */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 16px;
+}
+
+
+.phone-frame {
+    width: min(92vw, 420px);
+    aspect-ratio: 9 / 19.5;
+    background: #000;
+    border-radius: clamp(22px, 4vw, 40px);
+    padding: clamp(12px, 2.2vw, 18px);
+    box-shadow: 0 0 25px rgba(0,0,0,0.7);
+    max-height: 92svh;
+}
+
+.screen {
+    background: #f5f5f5;
+    border-radius: clamp(18px, 3.2vw, 28px);
+    height: 100%;
+    padding: clamp(14px, 2.6vw, 24px) clamp(12px, 2.4vw, 18px);
+    position: relative;
+    overflow: hidden;
+}
+
+.logo-box {
+    /* Updated: white background with black outline to match admin/main header */
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #000;
+    border: 1px solid #000;
+}
+
+/* Site header variant for admin/main where header sits inline */
+.site-header {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #000;
+}
+
+/* Give the logo text a subtle black outline via text-shadow */
+.logo-text {
+    font-size: 14px;
+    letter-spacing: 0.06em;
+}
+
+.logo-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f3c847; /* gold / yellow */
+    margin: 0 auto 8px auto;
+}
+
+/* Admin logo image (used on admin dashboard) */
+.logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #000;
+}
+.logo-text {
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    font-size: clamp(12px, 1.8vw, 14px);
+}
+
+.tab-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.tab-buttons button {
+    flex: 1;
+    font-size: 14px;
+}
+
+.auth-card {
+    background: #e5e5e5;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.btn-dark-custom {
+    color: #000;
+    background: #f5f5f5;
+    border-color: #222;
+}
+
+.btn-dark-custom:hover {
+    color: #f5f5f5;
+    background: #000;
+    border-color: #111;
+}
+
+/* Header button: white background, black text, no border/outline */
+.btn-header {
+    background: #ffffff;
+    color: #000;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.btn-header:hover {
+    background: #f5f5f5;
+    color: #000;
+}
+
+.btn-header:focus,
+.btn-header:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.small-link {
+    font-size: 12px;
+}
+
+.remember-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.error-msg,
+.success-msg {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.error-msg {
+    color: #b3261e;
+}
+
+.success-msg {
+    color: #2e7d32;
+}
+
+/* ===== Passport screen extras ===== */
+
+.passport-screen {
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+}
+
+/* Admin map sizing (fixed-ish but responsive) */
+#admin-map,
+.passport-map {
+    background: #e1e5f0;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    padding: 8px;
+    /* use clamp to keep it responsive */
+    height: clamp(140px, 22vh, 200px);
+    flex: 0 0 auto;
+}
+
+/* Make the info card not grow */
+.admin-info-card {
+    flex: 0 0 auto;
+}
+
+/* The venue list should fill the remaining space and scroll if necessary */
+.venue-list {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 8px; /* avoid content under scrollbars */
+}
+
+.venue-list-item {
+    padding: 10px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+/* Make the admin UI adapt better to narrow screens */
+@media (max-width: 420px) {
+    .phone-frame {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+    }
+
+    .screen {
+        padding: 12px;
+    }
+
+    #admin-map, .passport-map {
+        height: clamp(120px, 20vh, 160px);
+    }
+
+    .venue-list-item {
+        padding: 12px;
+    }
+}
+
+.map-placeholder {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #333;
+}
+
+.venue-cards-container {
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scroll-behavior: smooth;
+}
+
+.venue-card {
+  min-width: 165px;
+  max-width: 190px;
+  border-radius: 18px;
+  padding: 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 145px; /* ensures bottom row stays at bottom */
+}
+
+.venue-card.visited {
+    background: #f3c847; /* gold */
+    color: #000;
+}
+
+.venue-card.not-visited {
+    background: #d0d0d0;
+    color: #555;
+} 
+
+.venue-title {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 6px;
+} 
+
+.venue-location,
+.venue-status {
+    font-size: 11px;
+}
+
+/* Progression stars */
+.progression-label {
+    font-size: 12px;
+    color: #555;
+}
+
+.progression-stars .star {
+    font-size: 18px;
+    margin: 0 2px;
+}
+
+.star-gold {
+    color: #f3c847;
+}
+
+.star-grey {
+    color: #bdbdbd;
+}
+
+/* QR overlay modal */
+.qr-overlay {
+    position: fixed;          
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;            
+}
+
+.qr-dialog {
+    background: transparent;
+    z-index: 10000;
+}
+
+.qr-dialog-inner {
+    background: #f5f5f5;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+}
+
+.qr-title {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.qr-image {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+}
+
+.qr-venue-name {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ===== Reward Overlay ===== */
+.reward-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reward-dialog {
+    background: transparent;
+}
+
+.reward-inner {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    max-width: 260px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.4);
+}
+
+.reward-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #222;
+}
+
+.reward-text {
+    font-size: 14px;
+    margin-top: 8px;
+    color: #555;
+}
+
+/* ===== Map pin visited colors ===== */
+.map-pin {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid #f5f5f5;
+    position: absolute;
+    background: #999; /* default = not visited */
+}
+
+/* ===== NEW CARD LAYOUT UPDATES ===== */
+.venue-location-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #333;
+  margin-top: 2px;
+}
+
+.venue-address {
+  display: block;
+  font-size: 11px;
+  color: #1a73e8;
+  text-decoration: underline;
+  margin-top: 4px;
+  word-break: break-word;
+  line-height: 1.25;
+}
+
+/* pushes bottom row to the bottom */
+.venue-bottom-row {
+  margin-top: auto;              /* key line */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* status tags */
+.status-tag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: inline-block;
+}
+
+.tag-visited {
+  background: #111;
+  color: #27c96f;
+}
+
+.tag-not {
+  background: #111;
+  color: #ff3b30;
+}
+
+/* info button */
+.info-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #111;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* gold visited pins */
+.map-pin.visited-pin {
+    background: #f3c847 !important; /* gold */
+}
+
+/* PNG Map */
+.map-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* passport-map container must not distort map */
+.passport-map {
+    position: relative;
+    height: 180px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.map-disabled {
+    pointer-events: none;
+    filter: blur(1px);
+}
+
+/* Leaflet makes its own content; we just ensure rounded corners */
+.passport-map .leaflet-pane,
+.passport-map .leaflet-pane * {
+    border-radius: 16px;
+}
+
+/* optional: disable scroll zoom inside small phone frame to avoid accidental zooming */
+.leaflet-container {
+    font: inherit;
+}
+
+.admin-info-card {
+    background: #e9e9e9;
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 12px;
+}
+
+.venue-list {
+    max-height: 200px;
+    overflow-y: auto;
+    max-height: clamp(160px, 25vh, 240px);
+}
+
+.venue-number-circle {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #d0d0d0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.venue-list-name {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.admin-edit-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 12px;
+    max-width: 360px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* Inner overlay for admin add/edit venue card */
+.inner-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2500;
+    padding: 12px;
+}
+
+#portraitLockOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    color: #fff;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    z-index: 20000;
+}
+
+#portraitLockOverlay .box {
+    max-width: 420px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 18px;
+}
+
+@media (orientation: landscape) {
+    #portraitLockOverlay {
+        display: flex;
+    }
+}
+
+.venue-row {
+    cursor: pointer;
+}
+
+.admin-popup-card .popup-title {
+  padding: 12px 14px;
+  background: #e9e9e9;
+  border-bottom: 1px solid #d4d4d4;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.admin-popup-footer {
+  padding: 10px 14px;
+  background: #f5f5f5;
+  border-top: 1px solid #d4d4d4;
+}
+
+.admin-popup-card {
+    background: #e9e9e9;
+    border-radius: 14px;
+    padding: 12px;
+    width: 100%;
+    max-width: 320px;
+    margin-top: 40px;
+}
+
+.popup-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.admin-popup-body {
+  padding: 12px 14px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
+}
+
+.popup-lines {
+    font-size: 12px;
+    color: #333;
+    background: rgba(255,255,255,0.35);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.popup-lines div {
+    margin-bottom: 6px;
+}
+
+.popup-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    justify-content: center;
+}
+
+.edit-photos-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.edit-photos-strip img {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+  flex: 0 0 auto;
+}
+
+.qr-preview-img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 12px;
+    padding: 8px;
+}
+
+.venue-thumb {
+    width: 100%;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.venue-desc {
+    font-size: 11px;
+    color: #333;
+    line-height: 1.2;
+    max-height: 38px;
+    overflow: hidden;
+}
+
+/* Floating scan button */
+.scan-fab {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: 0;
+    background: #111;
+    color: #f3c847;
+    font-size: 28px;
+    box-shadow: 0 10px 18px rgba(0,0,0,0.35);
+    z-index: 1200;
+}
+
+.scan-fab:active {
+    transform: translateX(-50%) scale(0.98);
+}
+
+/* QR reader box */
+.qr-reader-box {
+    width: 100%;
+    height: 240px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* new carousel card layout */
+.venue-card {
+  min-width: 165px;
+  max-width: 190px;
+  border-radius: 18px;
+  padding: 12px;
+  position: relative;
+}
+
+.venue-address {
+  display: block;
+  font-size: 11px;
+  color: #1a73e8;
+  text-decoration: underline;
+  margin-top: 6px;
+  word-break: break-word;
+}
+
+.venue-status-row {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status-tag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: inline-block;
+}
+
+.tag-visited {
+  background: #111;
+  color: #27c96f;
+}
+
+.tag-not {
+  background: #111;
+  color: #ff3b30;
+}
+
+.info-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #111;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* info popup overlay */
+.info-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.info-dialog {
+  width: 100%;
+  max-width: 320px;
+}
+
+.info-inner {
+  background: #fff;
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: 0 0 18px rgba(0,0,0,0.35);
+  position: relative;
+}
+
+.info-name {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* photo slider */
+.photo-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #eee;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-photo {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.photo-prev { left: 8px; }
+.photo-next { right: 8px; }
+
+.photo-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+
+.photo-dots .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #bbb;
+}
+
+.photo-dots .dot.active {
+  background: #111;
+}
+
+.info-section {
+  margin-top: 10px;
+}
+
+.info-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #333;
+}
+
+.info-text {
+  font-size: 12px;
+  color: #444;
+  margin-top: 4px;
+}
+
+.info-link {
+  font-size: 12px;
+  color: #1a73e8;
+  text-decoration: underline;
+}
+
+.bookmark-btn {
+  margin-top: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #ff3b30;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.info-hint {
+  text-align: center;
+  font-size: 11px;
+  color: #777;
+  margin-top: 10px;
+}
+
+/* Thumbnails for edit photos */
+.photo-thumb {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex: 0 0 auto;
+  border: 1px solid #ddd;
+}
+.photo-tile {
+  position: relative;
+}
+.photo-remove-btn {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: #ff3b30;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.photo-thumb {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex: 0 0 auto;
+  border: 1px solid #ddd;
+}
+
+.admin-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 12px; /* keeps space from edges */
+}
+
+/* The popup card */
+.admin-modal {
+  width: 100%;
+  max-width: 330px;              /* fits your phone frame */
+  max-height: calc(100% - 24px); /* stay inside screen */
+  background: #f5f5f5;
+  border-radius: 16px;
+  overflow: hidden;              /* important */
+  display: flex;
+  flex-direction: column;        /* header/body/footer layout */
+  box-shadow: 0 12px 28px rgba(0,0,0,.35);
+}
+
+/* Header stays visible */
+.admin-modal-header {
+  padding: 12px 14px;
+  background: #e9e9e9;
+  border-bottom: 1px solid #d4d4d4;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Body scrolls */
+.admin-modal-body {
+  padding: 12px 14px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;                       /* take remaining height */
+}
+
+/* Footer buttons always visible */
+.admin-modal-footer {
+  padding: 10px 14px;
+  background: #f5f5f5;
+  border-top: 1px solid #d4d4d4;
+
+  position: sticky;              /* keep stuck inside scroll container */
+  bottom: 0;
+  z-index: 5;
+}
+
+.admin-modal-footer .btn {
+  min-width: 110px;
+}
+
+/* Ensure overlays stay inside the phone */
+.screen{
+  position: relative;
+  overflow: hidden;
+}
+
+/* Overlay */
+.inner-overlay{
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  z-index: 2500;
+  padding: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Modal container (your form) */
+.admin-popup-card{
+  width: 100%;
+  max-width: 330px;
+
+  /* IMPORTANT: give it an actual height inside the screen */
+  height: calc(100% - 24px);
+
+  background: #f5f5f5;
+  border-radius: 16px;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 28px rgba(0,0,0,.35);
+}
+
+/* Header */
+.admin-popup-card .popup-title{
+  padding: 12px 14px;
+  background: #e9e9e9;
+  border-bottom: 1px solid #d4d4d4;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* Scrollable body */
+.admin-popup-body{
+  padding: 12px 14px;
+
+  flex: 1 1 auto;
+
+  /* CRITICAL: without this, the body won’t shrink, and scrolling won’t work */
+  min-height: 0;
+
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Sticky footer so buttons always reachable */
+.admin-popup-footer{
+  padding: 10px 14px;
+  background: #f5f5f5;
+  border-top: 1px solid #d4d4d4;
+
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+}
+
+/* Photo strip to avoid height explosion */
+.edit-photos-strip{
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.edit-photos-strip img{
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+  flex: 0 0 auto;
+}
+
+.qr-render-box {
+  width: 220px;
+  height: 220px;
+  background: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.qr-render-box canvas,
+.qr-render-box img {
+  width: 200px !important;
+  height: 200px !important;
+}

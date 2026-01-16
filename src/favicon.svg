@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="The Living History Project favicon">
+  <title>The Living History Project</title>
+  <!-- Rounded square background to match the phone frame / logo-box -->
+  <rect width="64" height="64" rx="12" ry="12" fill="#000" />
+  <!-- Gold circular mark like the login logo-mark -->
+  <circle cx="32" cy="24" r="12" fill="#f3c847" />
+</svg>
